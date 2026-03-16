@@ -4,33 +4,37 @@ public class PalindromeCheckerApp {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("====================================");
-        System.out.println("   RECURSIVE PALINDROME APP         ");
+        System.out.println("   CASE & SPACE IGNORED APP         ");
         System.out.println("====================================");
 
-        System.out.print("Enter a word: ");
-        String word = sc.nextLine().toLowerCase().replace(" ", "");
+        System.out.print("Enter a word or sentence: ");
+        String str = sc.nextLine();
 
-        boolean isPalindrome = checkPalindromeRecursive(word, 0, word.length() - 1);
+        // Normalize string: Remove all non-alphanumeric characters and convert to lowercase
+        String processed = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = processed.length() - 1;
+
+        while (left < right) {
+            if (processed.charAt(left) != processed.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
+        }
+
+        System.out.println("Original String : " + str);
+        System.out.println("Processed String: " + processed);
 
         if (isPalindrome) {
-            System.out.println(word + " is a Palindrome");
+            System.out.println("\"" + str + "\" is a Palindrome");
         } else {
-            System.out.println(word + " is NOT a Palindrome");
+            System.out.println("\"" + str + "\" is NOT a Palindrome");
         }
 
         sc.close();
-    }
-
-    private static boolean checkPalindromeRecursive(String str, int left, int right) {
-        // Base condition: if pointers cross, it's a palindrome
-        if (left >= right) {
-            return true;
-        }
-        // Base condition: if characters at pointers don't match, it's not a palindrome
-        if (str.charAt(left) != str.charAt(right)) {
-            return false;
-        }
-        // Recursive call moving pointers inward
-        return checkPalindromeRecursive(str, left + 1, right - 1);
     }
 }
