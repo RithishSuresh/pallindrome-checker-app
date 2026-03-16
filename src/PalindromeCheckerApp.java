@@ -1,38 +1,47 @@
 import java.util.Scanner;
 
-public class PalindromeCheckerApp {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("====================================");
-        System.out.println("   CASE & SPACE IGNORED APP         ");
-        System.out.println("====================================");
-
-        System.out.print("Enter a word or sentence: ");
-        String str = sc.nextLine();
-
-        // Normalize string: Remove all non-alphanumeric characters and convert to lowercase
-        String processed = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-
-        boolean isPalindrome = true;
+class PalindromeService {
+    // Encapsulated logic for palindrome checking
+    public boolean checkPalindrome(String text) {
+        if (text == null || text.isBlank()) {
+            return false;
+        }
+        
+        String processed = text.toLowerCase().replace(" ", "");
         int left = 0;
         int right = processed.length() - 1;
 
         while (left < right) {
             if (processed.charAt(left) != processed.charAt(right)) {
-                isPalindrome = false;
-                break;
+                return false;
             }
             left++;
             right--;
         }
+        return true;
+    }
+}
 
-        System.out.println("Original String : " + str);
-        System.out.println("Processed String: " + processed);
+public class PalindromeCheckerApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("====================================");
+        System.out.println("   OBJECT-ORIENTED PALINDROME       ");
+        System.out.println("====================================");
+
+        System.out.print("Enter a word or sentence: ");
+        String input = sc.nextLine();
+
+        // Create an instance of the service
+        PalindromeService service = new PalindromeService();
+        
+        // Call the service method
+        boolean isPalindrome = service.checkPalindrome(input);
 
         if (isPalindrome) {
-            System.out.println("\"" + str + "\" is a Palindrome");
+            System.out.println("\"" + input + "\" is a Palindrome");
         } else {
-            System.out.println("\"" + str + "\" is NOT a Palindrome");
+            System.out.println("\"" + input + "\" is NOT a Palindrome");
         }
 
         sc.close();
